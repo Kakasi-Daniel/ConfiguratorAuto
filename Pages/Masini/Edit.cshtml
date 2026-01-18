@@ -1,0 +1,76 @@
+﻿@page
+@model ConfiguratorAuto.Pages.Masini.EditModel
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>Masina</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Masina.ID" />
+            <div class="form-group">
+<span class="text-danger">*</span>
+                <label asp-for="Masina.Model" class="control-label"></label>
+                <input asp-for="Masina.Model" class="form-control" aria-required="true"/>
+                <span asp-validation-for="Masina.Model" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Masina.AnulFabricarii" class="control-label"></label>
+                <input asp-for="Masina.AnulFabricarii" class="form-control" />
+                <span asp-validation-for="Masina.AnulFabricarii" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Masina.MarcaID" class="control-label"></label>
+                <select asp-for="Masina.MarcaID" class="form-control" asp-items="ViewBag.MarcaID" ></select>
+                <span asp-validation-for="Masina.MarcaID" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Masina.ClientID" class="control-label"></label>
+                <select asp-for="Masina.ClientID" class="form-control" asp-items="ViewBag.ClientID" ></select>
+                <span asp-validation-for="Masina.ClientID" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <div class="table">
+                    <table>
+                        <tr>
+                            @{
+                                int cnt = 0;
+                                foreach (var dotare in Model.AssignedDotareDataList)
+                                {
+                                    if (cnt++ % 3 == 0)
+                                    {
+                                        @:</tr><tr>
+                                    }
+                                    @:<td>
+                                        <input type="checkbox"
+                                               name="selectedDotari"
+                                               value="@dotare.DotareID"
+                                               @(Html.Raw(dotare.Assigned ? "checked=\"checked\"" : "")) />
+                                        @dotare.DotareID @:  @dotare.Nume
+                                    @:</td>
+                                }
+                                @:</tr>
+                            }
+                    </table>
+                </div>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="./Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
